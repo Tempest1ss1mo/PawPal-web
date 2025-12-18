@@ -169,14 +169,15 @@ PawPal/
 
 | Service | Platform | Port | URL Pattern |
 |---------|----------|------|-------------|
-| Frontend | Cloud Storage | - | `https://storage.googleapis.com/{bucket}/index.html` |
-| Web Backend | Cloud Run | 5001 | `https://pawpal-web-backend-xxx.run.app` |
-| Composite Service | Cloud Run | 8080 | `https://pawpal-composite-service-xxx.run.app` |
-| Walk Service | Cloud Run | 8080 | `https://pawpal-walk-atomic-xxx.run.app` |
-| Review Service | Cloud Run | 8080 | `https://pawpal-review-service-xxx.run.app` |
-| User Service | Compute Engine | 3001 | `http://xx.xx.xx.xx:3001` |
+| Frontend | Cloud Storage | - | `https://storage.googleapis.com/pawpal-frontend-354105250954/index.html#` |
+| Web Backend | Cloud Run | 5001 | `https://pawpal-web-backend-354105250954.us-central1.run.app` |
+| Composite Service | Cloud Run | 8080 | `https://pawpal-composite-service-354105250954.us-central1.run.app` |
+| Walk Service | Cloud Run | 8080 | `https://pawpal-walk-atomic-354105250954.us-central1.run.app` |
+| Review Service | Cloud Run | 8080 | `https://pawpal-review-service-354105250954.us-central1.run.app` |
+| User Service | Compute Engine | 3001 | `http://34.9.57.25:3001` |
 
 ### Environment Variables
+For the rest of the deployment test, change the link with the provided URL or your own link.
 
 **Web Backend:**
 ```bash
@@ -454,23 +455,6 @@ curl https://pawpal-composite-service-xxx.run.app/
 curl https://pawpal-review-service-xxx.run.app/
 curl http://xx.xx.xx.xx:3001/api/health
 ```
-
-### Viewing Cloud Run Logs
-
-```bash
-gcloud run services logs read pawpal-composite-service --region us-central1 --limit 20
-```
-
----
-
-## Demo Flow
-
-1. **Sign Up/Login** → User authenticates via Google OAuth2
-2. **Add Pet** → Owner adds their dog's information
-3. **Create Walk Request** → Owner specifies location, time, duration
-4. **Walker Accepts** → Walker sees and accepts the walk
-5. **Complete Walk** → Status updated to 'completed'
-6. **Leave Review** → Owner reviews the walker (FK validation ensures walk exists)
 
 ---
 
